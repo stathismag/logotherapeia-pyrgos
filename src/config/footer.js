@@ -1,80 +1,32 @@
+import { contact } from './settings.js';
+
 export const footerSocials = [
-  {
-    name: 'Twitter',
-    url: 'https://twitter.com/jaydanurwin',
-    icon: "mdi:twitter",
-  },
-  {
-    name: 'Youtube',
-    url: 'https://youtube.com/@jaydanurwin',
-    icon: "mdi:youtube",
-  },
-  {
-    name: 'Github',
-    url: 'https://github.com/jaydanurwin',
-    icon: "mdi:github",
-  },
-  {
-    name: 'Discord',
-    url: 'https://astro.build/chat',
-    icon: "ic:baseline-discord",
-  },
-]
+	contact.facebook && { name: 'Facebook', url: contact.facebook, icon: 'mdi:facebook' },
+	contact.instagram && { name: 'Instagram', url: contact.instagram, icon: 'mdi:instagram' },
+].filter(Boolean);
 
 export const footerLists = [
 	{
-		title: 'Landing Pages',
+		title: 'Το Κέντρο',
 		items: [
-			{
-				title: 'Landing Page 1',
-				slug: '/landing-pages/landing-1',
-			},
-			{
-				title: 'Landing Page 2',
-				slug: '/landing-pages/landing-2',
-			},
-      // {
-			// 	title: 'Landing Page 3',
-			// 	slug: '/landing-pages/landing-3',
-			// },
+			{ title: 'Υπηρεσίες', slug: '/services' },
+			{ title: 'Σχετικά', slug: '/about' },
+			{ title: 'Επικοινωνία', slug: '/contact' },
 		],
 	},
 	{
-		title: 'Company',
+		title: 'Υπηρεσίες',
 		items: [
-			{
-				title: 'About',
-				slug: '/company/about',
-			},
-			{
-				title: 'Blog',
-				slug: '/blog',
-			},
-			{
-				title: 'Contact',
-				slug: '/company/contact',
-			},
+			{ title: 'Λογοθεραπεία', slug: '/services#logotherapeia' },
+			{ title: 'Εργοθεραπεία', slug: '/services#ergotherapeia' },
+			{ title: 'Παιγνιοθεραπεία', slug: '/services#paignioterapeia' },
 		],
 	},
 	{
-		title: 'Theme',
+		title: 'Επικοινωνία',
 		items: [
-			{
-				title: 'Get Started',
-				slug: '/theme/get-started',
-			},
-			{
-				title: 'Style Guide',
-				slug: '/theme/style-guide',
-			},
-      {
-        title: 'Theme Setup',
-        slug: '/theme/theme-setup',
-      },
-      {
-        title: 'Customizing Odyssey',
-        slug: '/theme/customizing-odyssey',
-      }
+			{ title: contact.city, slug: '/contact' },
+			{ title: 'Κλείστε ραντεβού', slug: '/contact#form' },
 		],
 	},
 ];

@@ -1,0 +1,56 @@
+---
+import ContactForm from '../components/forms/ContactForm.astro';
+import ContactDetails from '../components/site/ContactDetails.astro';
+import Layout from '../layouts/Page.astro';
+import { Container } from '@components/odyssey-theme';
+
+const seo = {
+	title: 'Επικοινωνία | Κέντρο Λογοθεραπείας & Ειδικής Αγωγής Πύργου',
+	description: 'Επικοινωνήστε μαζί μας για ραντεβού αξιολόγησης στον Πύργο Ηλείας.',
+};
+---
+
+<Layout {seo}>
+	<Container>
+		<section class="contact">
+			<div class="contact__info">
+				<h1>Επικοινωνία</h1>
+				<p>
+					Συμπληρώστε τη φόρμα και θα επικοινωνήσουμε μαζί σας το συντομότερο
+					δυνατό για να κλείσουμε ραντεβού.
+				</p>
+				<ContactDetails />
+			</div>
+			<div class="contact__form">
+				<ContactForm />
+			</div>
+		</section>
+	</Container>
+</Layout>
+
+<style>
+	.contact {
+		margin: var(--section-margin) auto;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+	}
+	.contact__info {
+		padding: 2rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		background-color: var(--theme-surface-1);
+		border-radius: var(--theme-shape-radius);
+	}
+	.contact__form {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+	@media (max-width: 768px) {
+		.contact {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

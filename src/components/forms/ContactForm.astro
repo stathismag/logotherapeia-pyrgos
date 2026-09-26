@@ -1,26 +1,35 @@
 ---
 import { Button, FormInput, FormSelect, FormTextarea } from '@components/odyssey-theme';
+import { services } from '../../config/services.js';
 
-const selectOptions = [
-  "Google Search",
-  "Social Media",
-  "Email",
-]
-
+const selectOptions = [...services.map((s) => s.title), 'Αξιολόγηση / Δεν είμαι σίγουρος-η'];
 ---
 
-<form name="Contact Form" method="POST" action="/contact-thank-you">
-  <FormInput type="text" label="Name" name="Name" placeholder="John Doe" />
-  <FormInput type="email" label="Email" name="Email" placeholder="hello@example.com" />
-  <FormSelect label="How Did You Hear About Us?" options={selectOptions} />
-  <FormTextarea label="Message" name="Message" placeholder="Your message here..." />
-  <Button>Submit</Button>
+<form
+	id="form"
+	name="contact"
+	method="POST"
+	action="/contact-thank-you"
+	data-netlify="true"
+	netlify-honeypot="bot-field"
+>
+	<input type="hidden" name="form-name" value="contact" />
+	<p hidden>
+		<label>Μην συμπληρώσετε αυτό το πεδίο: <input name="bot-field" /></label>
+	</p>
+	<FormInput type="text" label="Ονοματεπώνυμο γονέα / κηδεμόνα" name="name" placeholder="Μαρία Παπαδοπούλου" required />
+	<FormInput type="tel" label="Τηλέφωνο" name="phone" placeholder="69x xxx xxxx" required />
+	<FormInput type="email" label="Email" name="email" placeholder="onoma@example.gr" />
+	<FormInput type="text" label="Ηλικία παιδιού" name="child_age" placeholder="π.χ. 4 ετών" />
+	<FormSelect label="Ενδιαφέρομαι για" name="service" options={selectOptions} placeholder="— Επιλέξτε —" />
+	<FormTextarea label="Μήνυμα" name="message" placeholder="Περιγράψτε σύντομα τι σας απασχολεί..." />
+	<Button>Αποστολή</Button>
 </form>
 
 <style>
-  form {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
+	form {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
 </style>

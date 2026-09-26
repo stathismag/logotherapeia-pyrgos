@@ -1,0 +1,112 @@
+---
+import { Button, Container, CtaCardSection } from '@components/odyssey-theme';
+import Layout from '../layouts/Page.astro';
+import { contact } from '../config/settings.js';
+
+// Set to e.g. '/assets/images/konstantina.jpg' once a photo is added to public/assets/images/.
+const photo = '';
+
+const seo = {
+	title: `Σχετικά | ${contact.therapist} – Λογοθεραπεύτρια, Ειδική Παιδαγωγός`,
+	description: `Γνωρίστε την ${contact.therapist}, λογοθεραπεύτρια και ειδική παιδαγωγό στον Πύργο Ηλείας.`,
+};
+---
+
+<Layout {seo}>
+	<Container>
+		<section class="bio">
+			<div class="bio__photo">
+				{
+					photo ? (
+						<img src={photo} alt={contact.therapist} width="320" height="320" />
+					) : (
+						<span class="bio__initials" aria-hidden="true">ΚΚ</span>
+					)
+				}
+			</div>
+			<div class="bio__text">
+				<h1>{contact.therapist}</h1>
+				<p class="bio__role">Λογοθεραπεύτρια – Ειδική Παιδαγωγός</p>
+				<p>
+					Στο Κέντρο Λογοθεραπείας &amp; Ειδικής Αγωγής στον Πύργο στηρίζουμε την
+					ανάπτυξη και την αυτοπεποίθηση του κάθε παιδιού, με αγάπη, ομαδικότητα
+					και επιστημονική γνώση.
+				</p>
+				<h2>Σπουδές &amp; εμπειρία</h2>
+				<ul>
+					<li>Πτυχιούχος Λογοθεραπείας – ΑΤΕΙ Πατρών</li>
+					<li>MEd Ειδικής Αγωγής – Πανεπιστήμιο Λευκωσίας &amp; Πανεπιστήμιο Πατρών</li>
+					<li>Εμπειρία άνω των 10 ετών στην ειδική αγωγή και σε διεπιστημονική ομάδα</li>
+				</ul>
+				<h2>Πιστοποιήσεις</h2>
+				<ul class="chips">
+					<li>ADOS</li>
+					<li>PECS</li>
+					<li>ABA</li>
+					<li>TEACCH</li>
+					<li>S.C.E.R.T.S.</li>
+					<li>Greenspan Floortime</li>
+				</ul>
+			</div>
+		</section>
+	</Container>
+
+	<CtaCardSection>
+		<h2>Θέλετε να συζητήσουμε για το παιδί σας;</h2>
+		<Button href="/contact#form">Κλείστε ραντεβού</Button>
+	</CtaCardSection>
+</Layout>
+
+<style>
+	.bio {
+		margin: var(--section-margin) auto;
+		display: grid;
+		grid-template-columns: minmax(12rem, 20rem) 1fr;
+		gap: clamp(1.5rem, 5vw, 4rem);
+		align-items: start;
+	}
+	.bio__photo img,
+	.bio__initials {
+		width: 100%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+	.bio__initials {
+		display: grid;
+		place-items: center;
+		background: linear-gradient(135deg, var(--theme-surface-1), var(--theme-surface-2));
+		color: var(--theme-primary);
+		font-family: var(--theme-font-family-serif);
+		font-size: clamp(3rem, 8vw, 5rem);
+	}
+	.bio h1 {
+		margin-bottom: 0;
+	}
+	.bio__role {
+		margin-top: 0.25rem;
+		color: var(--theme-primary);
+		font-weight: 600;
+	}
+	.chips {
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.chips li {
+		padding: 0.25rem 0.9rem;
+		background-color: var(--theme-surface-1);
+		border-radius: 2rem;
+	}
+	@media (max-width: 768px) {
+		.bio {
+			grid-template-columns: 1fr;
+		}
+		.bio__photo {
+			max-width: 14rem;
+			margin: 0 auto;
+		}
+	}
+</style>

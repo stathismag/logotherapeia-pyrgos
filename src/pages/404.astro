@@ -3,8 +3,8 @@ import { Button, Container, TextCardSection } from '@components/odyssey-theme';
 import Layout from '../layouts/Page.astro';
 
 const seo = {
-	title: 'Get Started using the Astro Odyssey Theme',
-	description: 'Get started on how to setup and use this Astro theme.',
+	title: 'Η σελίδα δεν βρέθηκε | Κέντρο Λογοθεραπείας & Ειδικής Αγωγής Πύργου',
+	description: 'Η σελίδα που αναζητάτε δεν υπάρχει.',
 };
 ---
 
@@ -12,30 +12,8 @@ const seo = {
 	<Container>
 		<TextCardSection>
 			<h1>404</h1>
-			<h2>Page Not Found 👀</h2>
-			<div class="cta-buttons__container">
-				<Button href="/">Return Home</Button>
-			</div>
+			<h2>Η σελίδα δεν βρέθηκε 👀</h2>
+			<Button href="/">Επιστροφή στην αρχική</Button>
 		</TextCardSection>
 	</Container>
 </Layout>
-
-<style>
-	.cta-buttons__container {
-		display: flex;
-		flex-wrap: wrap;
-	}
-	.cta-buttons__container :global(a) {
-		margin-right: 1rem;
-		margin-bottom: 1rem;
-	}
-	.code-buttons__container {
-		margin: 1rem auto;
-		display: flex;
-		flex-wrap: wrap;
-	}
-	.code-buttons__container > a {
-		margin-right: 1rem;
-		margin-bottom: 1rem;
-	}
-</style>

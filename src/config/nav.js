@@ -1,18 +1,18 @@
 export const nav = [
 	{
-		title: 'Home',
+		title: 'Αρχική',
 		slug: '/',
 	},
 	{
-		title: 'Blog',
-		slug: '/blog',
+		title: 'Υπηρεσίες',
+		slug: '/services',
 	},
 	{
-		title: 'About',
-		slug: '/company/about',
+		title: 'Σχετικά',
+		slug: '/about',
 	},
 	{
-		title: 'Contact',
-		slug: '/company/contact',
+		title: 'Επικοινωνία',
+		slug: '/contact',
 	},
 ];

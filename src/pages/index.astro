@@ -1,92 +1,209 @@
 ---
-import { Container, FeatureCard } from '@components/odyssey-theme';
-
+import { Icon } from 'astro-icon/components';
+import { Button, Container, CtaCardSection } from '@components/odyssey-theme';
 import Layout from '../layouts/Page.astro';
-import HomeHeroSection from '../components/sections/heros/HomeHeroSection.astro';
+import ServicesGrid from '../components/site/ServicesGrid.astro';
+import ContactDetails from '../components/site/ContactDetails.astro';
+import { contact } from '../config/settings.js';
 ---
 
 <Layout>
-	<HomeHeroSection />
 	<Container>
-		<section class="feature-card__section">
-			<h2>Landing Pages</h2>
-			<p>
-				Use one of our landing pages to jumpstart your website or
-				ad campaign.
-			</p>
-			<div class="feature-card__grid">
-				<FeatureCard href="/landing-pages/landing-1" title="Landing Page 1" imgSrc="/assets/images/home/screenshots/landing-1">
-				</FeatureCard>
-				<FeatureCard href="/landing-pages/landing-2" title="Landing Page 2" imgSrc="/assets/images/home/screenshots/landing-2">
-				</FeatureCard>
+		<section class="home-hero">
+			<div class="home-hero__text">
+				<p class="eyebrow">Πύργος Ηλείας</p>
+				<h1>Κέντρο Λογοθεραπείας &amp; Ειδικής Αγωγής</h1>
+				<p class="home-hero__name">{contact.therapist}</p>
+				<p class="home-hero__lead">
+					Κάθε παιδί μοναδικό • Κάθε βήμα πρόοδος!<br />
+					Μαζί πετυχαίνουμε εξέλιξη &amp; επικοινωνία.
+				</p>
+				<div class="home-hero__btns">
+					<Button href="/contact#form" customIcon>
+						Κλείστε ραντεβού
+						<Fragment slot="icon">
+							<Icon name="ic:baseline-chevron-right" />
+						</Fragment>
+					</Button>
+					<Button href="/services" outlined>Υπηρεσίες</Button>
+				</div>
+			</div>
+			<div class="home-hero__art" aria-hidden="true">
+				<span class="bubble bubble--1">🗣️</span>
+				<span class="bubble bubble--2">🧩</span>
+				<span class="bubble bubble--3">🎨</span>
+				<span class="bubble bubble--4">📚</span>
+				<span class="bubble bubble--5">💬</span>
 			</div>
 		</section>
 	</Container>
 
 	<Container>
-		<section class="feature-card__section">
-			<h2>Company Pages</h2>
-			<p>
-				Use one of our prebuilt company pages for your about page, contact page,
-				legal pages, blog posts, etc.
+		<section class="home-section">
+			<h2>Υπηρεσίες</h2>
+			<p class="home-section__intro">
+				Διεπιστημονική φροντίδα για παιδιά, εφήβους και τις οικογένειές τους.
 			</p>
-			<div class="feature-card__grid">
-				<FeatureCard href="/company/about" title="About Page" imgSrc="/assets/images/home/screenshots/about">
-				</FeatureCard>
-				<FeatureCard href="/company/contact" title="Contact Page" imgSrc="/assets/images/home/screenshots/contact">
-				</FeatureCard>
-				<FeatureCard href="/blog/" title="Blog Page" imgSrc="/assets/images/home/screenshots/blog">
-				</FeatureCard>
-				<FeatureCard
-					href="/blog/posts/remote-work-mental-health"
-					title="Blog Post"
-          imgSrc="/assets/images/home/screenshots/blog-post"
-				>
-				</FeatureCard>
-				<FeatureCard
-					href="/company/legal"
-					imgSrc="/assets/images/home/screenshots/legal"
-					title="Legal Page"
-				>
-				</FeatureCard>
-			</div>
+			<ServicesGrid linked />
 		</section>
 	</Container>
 
 	<Container>
-		<section class="feature-card__section">
-			<h2>Theme Pages</h2>
-			<p>Learn more about how to set up and use the Odyssey Theme.</p>
-			<div class="feature-card__grid">
-				<FeatureCard
-					href="/theme/get-started"
-					imgSrc="/assets/images/home/screenshots/get-started"
-					title="Get Started"
-				>
-				</FeatureCard>
-				<FeatureCard
-					href="/theme/style-guide"
-					imgSrc="/assets/images/home/screenshots/style-guide"
-					title="Style Guide"
-				>
-				</FeatureCard>
+		<section class="home-values">
+			<div>
+				<h2>Όραμα &amp; Αξίες</h2>
+				<blockquote>
+					<p>
+						«Στηρίζουμε την ανάπτυξη και την αυτοπεποίθηση του κάθε παιδιού, με
+						αγάπη, ομαδικότητα και επιστημονική γνώση.»
+					</p>
+					<cite>— {contact.therapist}</cite>
+				</blockquote>
 			</div>
+			<ul class="home-values__list">
+				<li>
+					<strong>Σύγχρονες μεθοδολογίες</strong>
+					<span>Πιστοποιήσεις ADOS, PECS, ABA, TEACCH, S.C.E.R.T.S. κ.ά.</span>
+				</li>
+				<li>
+					<strong>Εξατομικευμένη φροντίδα</strong>
+					<span>Πρόγραμμα προσαρμοσμένο σε κάθε παιδί, έφηβο και οικογένεια.</span>
+				</li>
+				<li>
+					<strong>Συνεργασία με το σχολείο</strong>
+					<span>Στενή επικοινωνία με σχολεία και εκπαιδευτικούς.</span>
+				</li>
+			</ul>
 		</section>
 	</Container>
+
+	<CtaCardSection background="var(--theme-primary)" color="var(--theme-on-primary)">
+		<h2>Ας γνωριστούμε</h2>
+		<p>
+			Επικοινωνήστε μαζί μας για αξιολόγηση ή για οποιαδήποτε απορία σχετικά με
+			την ανάπτυξη του παιδιού σας.
+		</p>
+		<ContactDetails />
+		<Button href="/contact#form" onPrimary>Φόρμα επικοινωνίας</Button>
+	</CtaCardSection>
 </Layout>
 
 <style>
-	.feature-card__section {
+	.home-hero {
+		margin: var(--section-margin) auto;
+		min-height: calc(80vh - var(--navbar-height, 4rem));
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		align-items: center;
+		gap: 2rem;
+	}
+	.eyebrow {
+		margin: 0;
+		color: var(--theme-primary);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+	.home-hero h1 {
+		margin: 0.5rem 0;
+	}
+	.home-hero__name {
+		margin: 0;
+		font-size: var(--font-size-md);
+		font-weight: 600;
+	}
+	.home-hero__lead {
+		font-size: var(--font-size-md);
+	}
+	.home-hero__btns {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+	.home-hero__art {
+		position: relative;
+		aspect-ratio: 1;
+		max-width: 28rem;
+		width: 100%;
+		justify-self: center;
+		border-radius: 50%;
+		background:
+			radial-gradient(circle at 30% 30%, var(--theme-surface-2), transparent 60%),
+			var(--theme-surface-1);
+	}
+	.bubble {
+		position: absolute;
+		display: grid;
+		place-items: center;
+		width: 22%;
+		aspect-ratio: 1;
+		font-size: clamp(1.75rem, 4vw, 3rem);
+		background-color: var(--theme-bg);
+		border-radius: 50%;
+		box-shadow: 0 0.75rem 1.5rem rgba(31, 111, 120, 0.15);
+		animation: float 6s ease-in-out infinite;
+	}
+	.bubble--1 { top: 8%; left: 14%; }
+	.bubble--2 { top: 16%; right: 10%; animation-delay: -1.5s; }
+	.bubble--3 { bottom: 12%; left: 8%; animation-delay: -3s; }
+	.bubble--4 { bottom: 6%; right: 20%; animation-delay: -4.5s; }
+	.bubble--5 { top: 39%; left: 39%; width: 26%; background-color: var(--theme-accent); }
+	@keyframes float {
+		50% { transform: translateY(-10px); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.bubble { animation: none; }
+	}
+
+	.home-section {
 		margin: var(--section-margin) auto;
 	}
-	.feature-card__grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: var(--theme-grid-gap);
+	.home-section__intro {
+		max-width: 40rem;
 	}
+
+	.home-values {
+		margin: var(--section-margin) auto;
+		padding: clamp(1.5rem, 5vw, 4rem);
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+		background-color: var(--theme-surface-2);
+		color: var(--theme-on-surface-2);
+		border-radius: var(--theme-shape-radius);
+	}
+	blockquote {
+		margin: 0;
+		font-size: var(--font-size-md);
+		font-style: italic;
+	}
+	blockquote cite {
+		font-style: normal;
+		font-weight: 600;
+	}
+	.home-values__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 1rem;
+		align-content: center;
+	}
+	.home-values__list li {
+		padding: 1rem 1.25rem;
+		display: flex;
+		flex-direction: column;
+		background-color: var(--theme-bg);
+		border-radius: 1rem;
+	}
+
 	@media (max-width: 768px) {
-		.feature-card__grid {
+		.home-hero,
+		.home-values {
 			grid-template-columns: 1fr;
+		}
+		.home-hero__art {
+			max-width: 18rem;
 		}
 	}
 </style>

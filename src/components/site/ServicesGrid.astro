@@ -1,0 +1,60 @@
+---
+import { services } from '../../config/services.js';
+
+const { linked = false } = Astro.props;
+---
+
+<ul class="services-grid">
+	{
+		services.map((service) => (
+			<li class="services-grid__item" id={linked ? undefined : service.id}>
+				<a class="services-grid__link" href={linked ? `/services#${service.id}` : undefined}>
+					<span class="services-grid__icon" aria-hidden="true">{service.icon}</span>
+					<h3>{service.title}</h3>
+					<p>{service.text}</p>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.services-grid {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: var(--theme-grid-gap);
+	}
+	.services-grid__item {
+		scroll-margin-top: 2rem;
+	}
+	.services-grid__link {
+		height: 100%;
+		padding: 1.5rem;
+		display: block;
+		background-color: var(--theme-surface-1);
+		color: var(--theme-on-surface-1);
+		border-radius: 1.5rem;
+		text-decoration: none;
+		transition: transform var(--theme-transition), box-shadow var(--theme-transition);
+	}
+	a.services-grid__link[href]:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 0.75rem 1.5rem rgba(31, 111, 120, 0.12);
+	}
+	.services-grid__item:target .services-grid__link {
+		outline: 3px solid var(--theme-accent);
+	}
+	.services-grid__icon {
+		font-size: 2.25rem;
+	}
+	.services-grid h3 {
+		margin: 0.5rem 0;
+		font-size: var(--font-size-md);
+	}
+	.services-grid p {
+		margin: 0;
+	}
+</style>

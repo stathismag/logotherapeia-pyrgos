@@ -1,0 +1,19 @@
+---
+import { Button, Container, TextCardSection } from '@components/odyssey-theme';
+import Layout from '../layouts/Page.astro';
+
+const seo = {
+	title: 'Ευχαριστούμε! | Κέντρο Λογοθεραπείας & Ειδικής Αγωγής Πύργου',
+	description: 'Το μήνυμά σας στάλθηκε.',
+};
+---
+
+<Layout {seo}>
+	<Container>
+		<TextCardSection>
+			<h1>Ευχαριστούμε! 🙂</h1>
+			<p>Λάβαμε το μήνυμά σας και θα επικοινωνήσουμε μαζί σας σύντομα.</p>
+			<Button href="/">Επιστροφή στην αρχική</Button>
+		</TextCardSection>
+	</Container>
+</Layout>

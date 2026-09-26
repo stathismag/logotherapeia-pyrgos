@@ -1,0 +1,98 @@
+---
+import { Button, Container, CtaCardSection } from '@components/odyssey-theme';
+import Layout from '../layouts/Page.astro';
+import ServicesGrid from '../components/site/ServicesGrid.astro';
+
+const seo = {
+	title: 'Υπηρεσίες | Κέντρο Λογοθεραπείας & Ειδικής Αγωγής Πύργου',
+	description:
+		'Λογοθεραπεία, εργοθεραπεία, ψυχοπαιδαγωγική παρέμβαση, ειδική διαπαιδαγώγηση, θεραπεία σίτισης και παιγνιοθεραπεία στον Πύργο Ηλείας.',
+};
+---
+
+<Layout {seo}>
+	<Container>
+		<section class="page-section">
+			<h1>Υπηρεσίες</h1>
+			<p class="page-intro">
+				Κάθε θεραπευτικό πρόγραμμα ξεκινά με αξιολόγηση και σχεδιάζεται με βάση
+				τις ανάγκες, τα ενδιαφέροντα και τους στόχους του κάθε παιδιού, σε στενή
+				συνεργασία με την οικογένεια και το σχολείο.
+			</p>
+			<ServicesGrid />
+		</section>
+	</Container>
+
+	<Container>
+		<section class="page-section approach">
+			<h2>Πώς δουλεύουμε</h2>
+			<ol class="steps">
+				<li>
+					<h3>Πρώτη επικοινωνία</h3>
+					<p>Συζητάμε μαζί σας τι σας απασχολεί και κλείνουμε ραντεβού.</p>
+				</li>
+				<li>
+					<h3>Αξιολόγηση</h3>
+					<p>Αξιολογούμε τις δυνατότητες και τις ανάγκες του παιδιού.</p>
+				</li>
+				<li>
+					<h3>Εξατομικευμένο πρόγραμμα</h3>
+					<p>Ορίζουμε στόχους και το κατάλληλο θεραπευτικό πλάνο.</p>
+				</li>
+				<li>
+					<h3>Συνεχής ενημέρωση</h3>
+					<p>Παρακολουθούμε την πρόοδο και σας ενημερώνουμε τακτικά.</p>
+				</li>
+			</ol>
+		</section>
+	</Container>
+
+	<CtaCardSection>
+		<h2>Έχετε απορίες;</h2>
+		<p>Είμαστε εδώ για να σας ακούσουμε και να σας καθοδηγήσουμε.</p>
+		<Button href="/contact#form">Επικοινωνήστε μαζί μας</Button>
+	</CtaCardSection>
+</Layout>
+
+<style>
+	.page-section {
+		margin: var(--section-margin) auto;
+	}
+	.page-intro {
+		max-width: 44rem;
+		font-size: var(--font-size-md);
+	}
+	.steps {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		gap: var(--theme-grid-gap);
+	}
+	.steps li {
+		counter-increment: step;
+		padding: 1.5rem;
+		border: 2px solid var(--theme-surface-1);
+		border-radius: 1.5rem;
+	}
+	.steps li::before {
+		content: counter(step);
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		background-color: var(--theme-accent);
+		color: #1d2b2e;
+		font-weight: 700;
+		border-radius: 50%;
+	}
+	.steps h3 {
+		margin: 0.75rem 0 0.25rem;
+		font-size: var(--font-size-md);
+	}
+	.steps p {
+		margin: 0;
+	}
+</style>

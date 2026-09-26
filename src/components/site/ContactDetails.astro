@@ -1,0 +1,67 @@
+---
+import { contact } from '../../config/settings.js';
+
+const tel = (n) => `tel:${n.replace(/[^\d+]/g, '')}`;
+---
+
+<ul class="contact-details">
+	<li>
+		<span aria-hidden="true">📍</span>
+		{
+			contact.mapUrl ? (
+				<a href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
+					{contact.address || contact.city}
+				</a>
+			) : (
+				<span>{contact.address || contact.city}</span>
+			)
+		}
+	</li>
+	{
+		contact.phone && (
+			<li>
+				<span aria-hidden="true">☎️</span>
+				<a href={tel(contact.phone)}>{contact.phone}</a>
+			</li>
+		)
+	}
+	{
+		contact.mobile && (
+			<li>
+				<span aria-hidden="true">📱</span>
+				<a href={tel(contact.mobile)}>{contact.mobile}</a>
+			</li>
+		)
+	}
+	{
+		contact.email && (
+			<li>
+				<span aria-hidden="true">✉️</span>
+				<a href={`mailto:${contact.email}`}>{contact.email}</a>
+			</li>
+		)
+	}
+	{
+		contact.hours.map((h) => (
+			<li>
+				<span aria-hidden="true">🕒</span>
+				<span>
+					{h.days}: {h.time}
+				</span>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.contact-details {
+		margin: 1rem 0;
+		padding: 0;
+		list-style: none;
+	}
+	.contact-details li {
+		margin-bottom: 0.5rem;
+		display: flex;
+		gap: 0.6rem;
+	}
+</style>
